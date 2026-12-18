@@ -95,17 +95,4 @@
   /* hero 17 dots stagger */
   $$('.seventeen .dots i').forEach((el, i) => { el.style.animationDelay = (0.9 + i * 0.07) + 's'; });
 
-  /* 200 field: 9 lit (연혁 헌당 기록) */
-  const field = $('#field');
-  if (field) {
-    const lit = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]);
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 200; i++) { const d = document.createElement('i'); frag.appendChild(d); }
-    field.appendChild(frag);
-    const light = () => $$('i', field).forEach((d, i) => { if (lit.has(i)) setTimeout(() => d.classList.add('on'), reduce ? 0 : 200 + i * 140); });
-    if ('IntersectionObserver' in window && !reduce) {
-      const fo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { light(); fo.disconnect(); } }), { threshold: .3 });
-      fo.observe(field);
-    } else light();
-  }
 })();

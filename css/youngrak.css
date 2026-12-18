@@ -107,12 +107,6 @@ body::before{opacity:.18}
 .tally div{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
 .tally dt{font-family:var(--serif);font-size:34px;line-height:1;color:var(--seal)}
 .tally dd{font-size:14.5px;color:var(--ink-2)}
-.field{margin-top:56px;display:grid;grid-template-columns:repeat(40,1fr);gap:clamp(4px,.6vw,9px)}
-.field i{aspect-ratio:1;border-radius:50%;border:1px solid rgba(30,58,95,.35);transition:background .6s var(--ease),transform .6s var(--ease)}
-.field i.on{background:var(--brass);border-color:var(--brass);box-shadow:0 0 0 3px rgba(194,135,58,.18)}
-.field-key{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px;color:var(--ink-2)}
-.field-key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(30,58,95,.45);margin-right:8px;vertical-align:-1px}
-.field-key i.on{background:var(--brass);border-color:var(--brass)}
 
 /* PEOPLE */
 .people{background:var(--hanji)}
@@ -193,10 +187,71 @@ body::before{opacity:.18}
   .pc .ph:has(.ph-empty){min-height:150px}
   .pc .ph-empty b{font-size:56px}
   .dawn .big b{font-size:120px}
-  .field{grid-template-columns:repeat(20,1fr);gap:4px}
   .pc{grid-template-columns:1fr}.pc .ph{min-height:220px}
   .pc .ph img{object-fit:contain;background:#0d1a2c}
   .strip{grid-template-columns:1fr 1fr}.strip img:first-child{grid-column:span 2}.strip img{height:150px}
   .vids.two{grid-template-columns:1fr}
   .tally div{grid-template-columns:80px 1fr}
 }
+
+/* 2026-12-18 검수 보완: 교회별 제목 글꼴, 공간 사진, 작은 글자 */
+:root{--serif:"Nanum Myeongjo","Noto Serif KR",serif}
+.hero h1,.h2,.dawn h2,.epi h2,.prologue blockquote{font-weight:400}
+.wave h3,.pc h3,.t-list b{font-weight:700}
+.prologue .portrait img{object-position:30% 50%}
+.rooms{margin-top:34px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.rooms figure{margin:0}
+.rooms img{width:100%;height:240px;object-fit:cover;filter:saturate(.55) brightness(.8) contrast(1.05)}
+.rooms figcaption{font-size:12.5px;color:rgba(236,239,243,.6);margin-top:8px}
+.dawn-ph{margin:26px 0 0;max-width:440px}
+.dawn-ph img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.45) sepia(.22) brightness(.72) contrast(1.05)}
+.dawn-ph figcaption{font-size:12.5px;color:rgba(236,239,243,.6);margin-top:8px}
+.yt img{filter:saturate(.72) brightness(.88)}
+@media (max-width:760px){
+  .rooms{grid-template-columns:1fr 1fr}.rooms figure:first-child{grid-column:span 2}.rooms img{height:150px}
+  .hero .kicker,.kicker,.scroll{font-size:12px}
+}
+
+/* 2차 검수 (2026-12-18): 200 점 그림 삭제, 선교 연표·지금과 다음 */
+.mline{margin-top:56px;border-top:1px solid var(--ink);counter-reset:m}
+.mline li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mline b{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--seal);white-space:nowrap}
+.mline span{font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.mline li:first-child b{font-size:20px}
+.home{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.home div{padding:18px 18px 4px 0;border-right:1px solid var(--line);padding-left:18px}
+.home div:first-child{padding-left:0}.home div:last-child{border-right:0}
+.home dt{font-family:var(--serif);font-size:32px;line-height:1;color:var(--ink)}
+.home dd{font-size:13.5px;color:var(--ink-2);margin-top:8px}
+.years{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink)}
+.years li{padding:18px 16px 18px 0;border-right:1px solid var(--line);padding-left:16px}
+.years li:first-child{padding-left:0}.years li:last-child{border-right:0}
+.years b{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--seal);display:block;margin-bottom:10px;line-height:1}
+.years p{font-size:14px;color:var(--ink-2);line-height:1.65}
+.years li.now b{color:var(--brass)}
+.goals{margin-top:44px;display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,4vw,56px);padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.goals .g-h{font-size:13px;letter-spacing:.08em;color:var(--ink-2)}
+.goals .g-h b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.01em;color:var(--ink);margin-top:10px;line-height:1.3}
+.goals ol li{padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink)}
+.goals ol li:last-child{border-bottom:0}
+.goals ol i{font-style:normal;font-family:inherit;font-size:13px;font-weight:400;color:var(--brass);margin-right:14px}
+.goals ol span{display:block;font-family:inherit;font-weight:400;font-size:14px;color:var(--ink-2);margin:4px 0 0 40px;font-family:system-ui,sans-serif}
+.today .today-grid{margin-top:48px}
+.bld img{aspect-ratio:16/7;object-fit:cover}
+@media (max-width:900px){
+  .years{grid-template-columns:repeat(2,1fr)}
+  .years li{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}
+  .goals{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .mline li{grid-template-columns:1fr;gap:4px}
+  .home{grid-template-columns:repeat(2,1fr)}
+  .home div{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}
+  .years{grid-template-columns:1fr}
+  .years li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:baseline}
+  .years b{font-size:22px;margin:0}
+  .goals ol li{font-size:16.5px}
+  .goals ol span{margin-left:0;font-size:13px}
+}
+.mline,.years,.goals ol{list-style:none;padding-left:0;margin-left:0}
+.bld img{object-position:50% 20%}
