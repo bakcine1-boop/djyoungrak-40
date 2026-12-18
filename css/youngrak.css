@@ -255,3 +255,63 @@ body::before{opacity:.18}
 }
 .mline,.years,.goals ol{list-style:none;padding-left:0;margin-left:0}
 .bld img{object-position:50% 20%}
+
+/* 3차 보강 (2026-12-18): 첫 예배 명부, 추모영상 장면, 그날의 장면들, 영상 자리, 퀴즈, 기념일 */
+.register{margin-top:34px;border-top:1px solid var(--ink);padding-top:16px}
+.register .reg-h{font-size:13px;letter-spacing:.06em;color:var(--brass);font-weight:600}
+.register ol{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.register li{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:19px}
+.register li b{display:block;font-family:inherit;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.register li.more{color:var(--muted)}
+.register .reg-n{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.rooms{grid-template-columns:1.4fr 1fr 1fr}
+.kdm-scenes{display:grid;grid-template-columns:1fr 1fr .8fr;gap:16px;margin-top:40px;align-items:end}
+.kdm-scenes figure{margin:0}
+.kdm-scenes img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(.3) contrast(1.02)}
+.kdm-scenes figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+.kdm-scenes p{font-size:14px;color:var(--ink-2);line-height:1.7}
+.scenes{margin-top:72px}
+.scenes h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:18px}
+.sc-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,11vw,170px);gap:10px}
+.sc-grid figure{margin:0;position:relative;overflow:hidden}
+.sc-grid img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.02)}
+.sc-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:12.5px;color:#F3F1EC;background:linear-gradient(transparent,rgba(11,22,38,.7))}
+.sc-grid .s1{grid-column:span 4;grid-row:span 3}.sc-grid .s2{grid-column:span 2;grid-row:span 1}.sc-grid .s3{grid-column:span 2;grid-row:span 2}
+.sc-grid .s4{grid-column:span 3;grid-row:span 2}.sc-grid .s5{grid-column:span 3;grid-row:span 2}
+#media .slot{border:1px solid var(--line-n);display:flex;align-self:stretch;aspect-ratio:auto}
+#media .slot-in{padding:24px;display:flex;flex-direction:column;justify-content:center;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(232,184,112,.05) 14px 15px)}
+#media .slot-in span{font-size:12.5px;letter-spacing:.14em;color:var(--dawn)}
+#media .slot-in b{font-family:var(--serif);font-weight:400;font-size:22px;margin:8px 0;color:var(--on-night)}
+#media .slot-in p{font-size:14px;color:var(--on-night-2);line-height:1.7}
+.kids{background:var(--hanji-2)}
+.kids-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.kids-grid>div>p{color:var(--ink-2);margin-top:18px}
+.quiz{background:#FBFAF7;padding:clamp(26px,4vw,46px);border-top:3px solid var(--brass);min-height:400px}
+.qcount{font-size:13px;letter-spacing:.14em;color:var(--brass);font-weight:600}
+.quiz h3{font-family:var(--serif);font-size:clamp(22px,2.2vw,27px);font-weight:400;line-height:1.45;margin:14px 0 24px}
+.qopts{display:grid;gap:10px}
+.qopts button{font:inherit;font-size:16px;text-align:left;padding:15px 18px;background:transparent;border:1px solid var(--hanji-3);color:var(--ink);cursor:pointer}
+.qopts button:hover:not(:disabled){background:var(--hanji)}
+.qopts button.ok{background:#F3E6CF;border-color:var(--brass)}
+.qopts button.no{opacity:.55;text-decoration:line-through}
+.qopts button:disabled{cursor:default}
+.qfb{margin-top:16px;font-size:15px;color:var(--ink-2);min-height:50px}
+.qnext{font:inherit;font-size:15px;padding:12px 22px;background:var(--night);color:var(--on-night);border:0;cursor:pointer}
+.cal-wrap{margin-top:64px}
+.cal-wrap h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:14px}
+.cal{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--ink)}
+.cal li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.cal b{font-family:var(--serif);color:var(--brass);font-weight:700}
+.cal em{font-style:normal;font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .register ol{grid-template-columns:repeat(2,1fr)}
+  .rooms{grid-template-columns:1fr 1fr}
+  .kdm-scenes{grid-template-columns:1fr}
+  .sc-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+  .sc-grid .s1{grid-column:span 2;grid-row:span 2}.sc-grid .s2,.sc-grid .s3{grid-column:span 1;grid-row:span 1}.sc-grid .s4,.sc-grid .s5{grid-column:span 2;grid-row:span 2}
+  .sc-grid figcaption{font-size:12px;padding:18px 8px 7px}
+  .kids-grid{grid-template-columns:1fr}
+  .cal{grid-template-columns:1fr}
+}
+.sc-grid .s6{grid-column:span 2;grid-row:span 2}.sc-grid .s7{grid-column:span 4;grid-row:span 2}
+@media (max-width:760px){.sc-grid .s6{grid-column:span 1;grid-row:span 1}.sc-grid .s7{grid-column:span 1;grid-row:span 1}}
