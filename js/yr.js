@@ -11,7 +11,7 @@
 
   /* nav state, progress, active chapter */
   const nav = $('#nav'), bar = $('.bar i');
-  const darkSecs = $$('.cover, .c3, .media, .epi, footer, .band');
+  const darkSecs = $$('.c3, .media, .epi, footer, .band');
   const links = $$('.nav ol a');
   const secs = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
   let ticking = false;
@@ -20,9 +20,8 @@
     bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
     const probe = 34;
     const overDark = darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; });
-    const inCover = $('.cover').getBoundingClientRect().bottom > probe;
-    nav.classList.toggle('solid', !overDark);
-    nav.classList.toggle('dark', overDark && !inCover);
+    nav.classList.toggle('solid', !overDark && y > 20);
+    nav.classList.toggle('dark', overDark);
     let cur = null;
     secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s; });
     links.forEach(a => a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.id));
@@ -69,46 +68,53 @@
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
-  /* countdown to 2027-05-02 (KST) */
+  /* countdown: 한국 시간 자정 기준 날짜 차이 */
   const dd = $('#dday');
   if (dd) {
-    const days = Math.ceil((new Date('2027-05-02T00:00:00+09:00').getTime() - Date.now()) / 86400000);
-    dd.textContent = days > 0 ? days : (days === 0 ? 'D-Day' : '40');
-    const lbl = $('#ddayLbl'); if (days <= 0 && lbl) lbl.textContent = '창립 40주년을 맞았습니다';
+    const kst = new Date(Date.now() + 9 * 3600e3);
+    const today0 = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+    const days = Math.round((Date.UTC(2027, 4, 2) - today0) / 864e5);
+    const lbl = $('#ddayLbl');
+    if (days > 0) dd.textContent = days;
+    else if (days === 0) { dd.textContent = '오늘'; dd.nextElementSibling.textContent = ''; if (lbl) lbl.textContent = '첫 예배 만 40년이 되는 날'; }
+    else dd.parentElement.textContent = '2027년 5월 2일, 첫 예배 만 40년을 맞았습니다.';
   }
 
-  /* quiz (3차) */
-  const Q = [
-    { q: '1987년 5월 2일, 첫 예배를 드린 곳은 어디일까요?', o: ['법동 첫 성전', '신대동 조립식 성전', '선교교육센터'], a: 1, e: '신대동 382-11번지의 조립식 성전입니다. 그날 교회 이름을 대전영락교회로 정했어요.' },
-    { q: '첫 예배에 모인 사람은 모두 몇 명이었을까요?', o: ['다섯 명', '열일곱 명', '마흔 명'], a: 1, e: '교회 연혁은 열일곱 사람이라고 적고 있어요. 첫 화면의 점 열일곱 개가 그 사람들입니다.' },
-    { q: '개척 2년 만인 1989년, 교회가 첫 선교사를 보낸 나라는?', o: ['필리핀', '몽골', '인도'], a: 0, e: '필리핀입니다. 그 뒤 인도(1993), 우즈베키스탄(1996), 몽골(2002)로 이어졌어요.' },
-    { q: '2017년 창립 30주년에 동판에 이름을 새긴 사람들은?', o: ['건축헌금을 낸 사람들', '새벽기도회를 끝까지 완주한 사람들', '역대 장로들'], a: 1, e: '제49·50차 홍해작전 새벽기도회를 완주한 사람들의 이름을 동판에 새겼어요.' },
-    { q: '2026년 교회가 붙든 표어 말씀은 무엇일까요?', o: ['구원받는 자를 더하게 하소서', '일어나 빛을 발하라', '너는 복이 될지라'], a: 0, e: '사도행전 2장 47절, “구원받는 자를 더하게 하소서”입니다.' }
+  /* 다섯 날 짝 맞추기 */
+  const EV = [
+    ['신대동 조립식 성전에서 열일곱 사람이 첫 예배', '1987'],
+    ['첫 선교사를 필리핀으로 파송', '1989'],
+    ['법동에 첫 성전을 짓고 입당', '1990'],
+    ['새 성전 기공예배', '1995'],
+    ['새 성전 입당, 김등모 목사 위임', '1997']
   ];
-  const qn = document.getElementById('qn'), qq = document.getElementById('qq'), qo = document.getElementById('qo'), qf = document.getElementById('qf'), qx = document.getElementById('qx');
-  if (qq) {
-    let i = 0, score = 0, done = false;
-    const show = () => {
-      const it = Q[i];
-      qn.textContent = i + 1; qq.textContent = it.q; qf.textContent = ''; qx.hidden = true; qo.innerHTML = '';
-      it.o.forEach((t, k) => {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
-        b.addEventListener('click', () => {
-          const ok = k === it.a; if (ok) score++;
-          [...qo.querySelectorAll('button')].forEach((x, j) => { x.disabled = true; if (j === it.a) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
-          qf.textContent = (ok ? '맞았어요. ' : '아쉬워요. ') + it.e;
-          qx.hidden = false; qx.textContent = i < Q.length - 1 ? '다음 문제' : '결과 보기';
-        });
-        qo.appendChild(b);
-      });
-    };
-    qx.addEventListener('click', () => {
-      if (done) { done = false; i = 0; score = 0; show(); return; }
-      if (i < Q.length - 1) { i++; show(); return; }
-      qn.textContent = '끝'; qq.textContent = `다섯 문제 중 ${score}문제를 맞혔어요.`;
-      qo.innerHTML = ''; qf.textContent = score === 5 ? '마흔 해의 이야기를 잘 알고 있네요. 이제 이 이야기를 다음 사람에게 더해 주세요.' : '페이지를 다시 내려가 보면 답이 모두 있어요.';
-      qx.textContent = '처음부터 다시'; done = true;
+  const mEv = $('#mEv'), mYr = $('#mYr'), mFb = $('#mFb'), mN = $('#mN');
+  if (mEv) {
+    let sel = null, got = 0;
+    const order = [3, 0, 4, 1, 2];
+    EV.forEach((e, i) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.textContent = e[0]; b.dataset.i = i;
+      b.addEventListener('click', () => { if (b.classList.contains('done')) return; sel = i; $$('button', mEv).forEach(x => x.classList.toggle('sel', x === b)); mFb.textContent = '이제 오른쪽에서 그 일이 있었던 해를 고르세요.'; });
+      li.appendChild(b); mEv.appendChild(li);
     });
-    show();
+    order.forEach(i => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.textContent = EV[i][1]; b.dataset.i = i;
+      b.addEventListener('click', () => {
+        if (b.classList.contains('done')) return;
+        if (sel === null) { mFb.textContent = '먼저 왼쪽에서 일을 하나 고르세요.'; return; }
+        if (sel === i) {
+          b.classList.add('done'); b.disabled = true;
+          const eb = $(`button[data-i="${i}"]`, mEv); eb.classList.remove('sel'); eb.classList.add('done'); eb.disabled = true; eb.textContent = `${EV[i][1]} · ${EV[i][0]}`;
+          got++; mN.textContent = got; sel = null;
+          mFb.textContent = got === EV.length ? '다섯 쌍을 모두 맞혔어요. 조립식 성전에서 새 성전까지 열 해, 그 사이 교회는 바다 건너로 선교사도 보냈습니다.' : '맞았어요. 다음 일을 골라 보세요.';
+        } else {
+          b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+          mFb.textContent = '그해가 아니에요. 위의 장들을 다시 살펴보세요.';
+        }
+      });
+      li.appendChild(b); mYr.appendChild(li);
+    });
   }
 })();
